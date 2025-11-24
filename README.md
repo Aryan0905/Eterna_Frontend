@@ -34,7 +34,7 @@ A pixel-perfect, high-performance replica of Axiom Trade's token discovery table
       <strong>Main Dashboard</strong>
     </td>
     <td align="center">
-      <img src="./TradingPage-main/public/bitcoinPage.png" alt="Token Details" width="400"/>
+      <img src="./public/bitcoinPage.png" alt="Token Details" width="400"/>
       <br/>
       <strong>Token Details Page</strong>
     </td>
