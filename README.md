@@ -29,7 +29,7 @@ A pixel-perfect, high-performance replica of Axiom Trade's token discovery table
 <table>
   <tr>
     <td align="center">
-      <img src="./TradingPage-main/public/MainPage.png" alt="Main Dashboard" width="400"/>
+      <img src="./public/MainPage.png" alt="Main Dashboard" width="400"/>
       <br/>
       <strong>Main Dashboard</strong>
     </td>
@@ -41,7 +41,7 @@ A pixel-perfect, high-performance replica of Axiom Trade's token discovery table
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="./TradingPage-main/public/HoveringImage.png" alt="Hover Effects" width="800"/>
+      <img src="./public/HoveringImage.png" alt="Hover Effects" width="800"/>
       <br/>
       <strong>Interactive Hover Effects & Image Preview</strong>
     </td>
