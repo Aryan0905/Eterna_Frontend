@@ -137,15 +137,52 @@ export const ImageHoverPreview: React.FC<ImageHoverPreviewProps> = ({
                                 height={280}
                                 className="object-cover w-full h-full"
                             />
-
-                            {/* Gradient overlay at bottom */}
-                            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
                         </div>
 
-                        {/* Metadata Section */}
-                        <div className="absolute bottom-0 left-0 right-0 p-3">
-                            <div className="text-white text-sm font-medium truncate drop-shadow-lg">
-                                {alt}
+                        {/* Reused Image Tokens Section */}
+                        <div className="bg-black/90 p-3 border-t border-zinc-800">
+                            <div className="text-xs text-zinc-500 mb-2">Reused Image Tokens (1)</div>
+
+                            {/* Token Item */}
+                            <div className="flex items-center gap-2 mb-2">
+                                <div className="w-8 h-8 bg-zinc-800 rounded overflow-hidden flex-shrink-0">
+                                    <Image
+                                        src={src}
+                                        alt="vault"
+                                        width={32}
+                                        height={32}
+                                        className="object-cover w-full h-full"
+                                    />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-1">
+                                        <span className="text-white text-xs font-medium">vault</span>
+                                        <span className="text-emerald-500 text-xs">.tfmo</span>
+                                    </div>
+                                    <div className="text-zinc-500 text-[10px]">TX: 1fmo</div>
+                                </div>
+                                <div className="text-emerald-500 text-xs font-semibold">3.66K</div>
+                            </div>
+
+                            {/* Additional Token Item */}
+                            <div className="flex items-center gap-2">
+                                <div className="w-8 h-8 bg-zinc-800 rounded overflow-hidden flex-shrink-0">
+                                    <Image
+                                        src={src}
+                                        alt="WW"
+                                        width={32}
+                                        height={32}
+                                        className="object-cover w-full h-full"
+                                    />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-1">
+                                        <span className="text-white text-xs font-medium">WW</span>
+                                        <span className="text-zinc-500 text-xs">With What</span>
+                                    </div>
+                                    <div className="text-zinc-500 text-[10px]">TX: 2abc</div>
+                                </div>
+                                <div className="text-emerald-500 text-xs font-semibold">5.29K</div>
                             </div>
                         </div>
                     </div>

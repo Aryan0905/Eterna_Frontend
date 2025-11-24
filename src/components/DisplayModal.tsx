@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { cn } from '@/utils/utils';
-import { Circle, CheckCircle2, Square, CheckSquare, Search, SunIcon } from 'lucide-react';
+import { Circle, CheckCircle2, Square, CheckSquare, Search, SunIcon, ChevronDown, Hash, Eye, EyeOff, Image as ImageIcon, BarChart3, Table, Menu, HelpCircle } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '@/store';
 import { setMetricSize } from '@/store';
@@ -27,6 +27,7 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
     const [unhideOnMigrated, setUnhideOnMigrated] = useState(false);
     const [circleImages, setCircleImages] = useState(false);
     const [progressBar, setProgressBar] = useState(false);
+    const [spacedTables, setSpacedTables] = useState(false);
 
     const [selectedTags, setSelectedTags] = useState<string[]>(['Image Reuse', 'Market Cap', 'Volume', 'Fees']);
 
@@ -95,11 +96,20 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                             <div className="w-10 h-1 bg-zinc-700 rounded-full hover:bg-zinc-600 transition-colors" />
                         </div>
 
-
-
+                        {/* Header */}
+                        <div className="flex items-center justify-between px-4 py-3">
+                            <div className="flex items-center gap-3">
+                                <HelpCircle size={18} className="text-zinc-400" />
+                                <Menu size={18} className="text-zinc-400" />
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <span className="text-sm text-zinc-300 font-medium">Display</span>
+                                <ChevronDown size={16} className="text-zinc-400" />
+                            </div>
+                        </div>
 
                         {/* Scrollable Content */}
-                        <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-6">
+                        <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
                             {/* Metrics Section */}
                             <div className="space-y-3">
                                 <span className="text-sm text-zinc-400 ">Metrics</span>
@@ -132,7 +142,7 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                             </div>
 
                             {/* Quick Buy */}
-                            <div className="space-y-3 ">
+                            <div className="space-y-3">
                                 <span className="text-sm text-zinc-400">Quick Buy</span>
                                 <div className="grid grid-cols-4 gap-2 mt-2">
                                     {(['small', 'large', 'mega', 'ultra'] as const).map((size) => (
@@ -140,12 +150,15 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                                             key={size}
                                             onClick={() => setSelectedQuickBuy(size)}
                                             className={cn(
-                                                "p-3 rounded-xl border transition-all text-center",
+                                                "p-3 rounded-xl border transition-all text-center relative",
                                                 selectedQuickBuy === size
                                                     ? "bg-blue-600 border-blue-500 text-white"
                                                     : "bg-zinc-900/50 border-zinc-800 text-zinc-500 hover:border-zinc-700"
                                             )}
                                         >
+                                            {(size === 'large' || size === 'mega') && (
+                                                <div className="absolute top-1 right-1 text-[10px] text-blue-400 font-medium">↑7</div>
+                                            )}
                                             <div className="text-xs font-medium capitalize">{size}</div>
                                         </button>
                                     ))}
@@ -158,8 +171,26 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                                 <span className="text-sm text-zinc-300">Grey</span>
                             </div>
 
+                            {/* Tabs */}
+                            <div className="flex gap-2 border-b border-zinc-800 pb-2">
+                                {tabs.map((tab) => (
+                                    <button
+                                        key={tab}
+                                        onClick={() => setActiveTab(tab)}
+                                        className={cn(
+                                            "px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
+                                            activeTab === tab
+                                                ? "bg-zinc-800 text-white"
+                                                : "text-zinc-500 hover:text-zinc-300"
+                                        )}
+                                    >
+                                        {tab}
+                                    </button>
+                                ))}
+                            </div>
+
                             {/* Toggles */}
-                            {/* <div className="space-y-4">
+                            <div className="space-y-3">
                                 <ToggleOption
                                     icon={<Search size={16} />}
                                     label="Show Search Bar"
@@ -167,13 +198,13 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                                     onChange={setShowSearchBar}
                                 />
                                 <ToggleOption
-                                    icon={<span className="text-sm">#</span>}
+                                    icon={<Hash size={16} />}
                                     label="No Decimals"
                                     checked={noDecimals}
                                     onChange={setNoDecimals}
                                 />
                                 <ToggleOption
-                                    icon={<Circle size={16} />}
+                                    icon={<Eye size={16} />}
                                     label="Show Hidden Tokens"
                                     checked={showHiddenTokens}
                                     onChange={setShowHiddenTokens}
@@ -185,18 +216,24 @@ export const DisplayModal: React.FC<DisplayModalProps> = ({ isOpen, onClose }) =
                                     onChange={setUnhideOnMigrated}
                                 />
                                 <ToggleOption
-                                    icon={<Circle size={16} />}
+                                    icon={<ImageIcon size={16} />}
                                     label="Circle Images"
                                     checked={circleImages}
                                     onChange={setCircleImages}
                                 />
                                 <ToggleOption
-                                    icon={<Circle size={16} />}
+                                    icon={<BarChart3 size={16} />}
                                     label="Progress Bar"
                                     checked={progressBar}
                                     onChange={setProgressBar}
                                 />
-                            </div> */}
+                                <ToggleOption
+                                    icon={<Table size={16} />}
+                                    label="Spaced Tables"
+                                    checked={spacedTables}
+                                    onChange={setSpacedTables}
+                                />
+                            </div>
 
                             {/* Customize Rows */}
                             <div className="space-y-3">

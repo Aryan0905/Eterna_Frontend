@@ -77,52 +77,60 @@ export const DepositModal: React.FC<DepositModalProps> = ({ isOpen, onClose }) =
                         <div className="p-4">
                             {activeTab === 'deposit' && (
                                 <div className="space-y-4">
-                                    <div className="flex gap-2">
-                                        <button className="flex-1 flex items-center justify-between px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white hover:border-zinc-700 transition-colors">
-                                            <div className="flex items-center gap-2">
-                                                <Image src="/solana-logo.svg" alt="SOL" width={16} height={16} />
-                                                <span>Solana</span>
-                                            </div>
-                                            <ChevronDown size={14} className="text-zinc-500" />
-                                        </button>
-                                        <div className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-zinc-400 flex items-center">
-                                            Balance: 0 SOL
+                                    <div className="flex gap-2 items-center">
+                                        <div className="flex items-center gap-2 flex-1">
+                                            <Image src="/solana-logo.svg" alt="SOL" width={16} height={16} />
+                                            <span className="text-sm text-white font-medium">Solana</span>
+                                        </div>
+                                        <div className="text-xs text-zinc-400">
+                                            Balance: <span className="text-white">0 SOL</span>
                                         </div>
                                     </div>
 
-                                    <div className="text-[10px] text-zinc-500">
+                                    <div className="text-xs text-zinc-500">
                                         Only deposit Solana through the Solana network for this address.
                                     </div>
 
-                                    <div className="flex justify-center py-4">
-                                        <div className="bg-white p-2 rounded-lg">
-                                            <div className="w-32 h-32 bg-black flex items-center justify-center relative">
-                                                <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 gap-0.5 opacity-80">
-                                                    {Array.from({ length: 36 }).map((_, i) => (
-                                                        <div key={i} className={cn("bg-current", Math.random() > 0.5 ? "text-black" : "text-white")} />
-                                                    ))}
-                                                </div>
-                                                <div className="z-10 bg-black p-1 rounded-full">
-                                                    <Image src="/solana-logo.svg" alt="SOL" width={24} height={24} />
+                                    {/* QR Code and Address Container Box */}
+                                    <div className="bg-zinc-900/30 border border-zinc-800 rounded-lg p-4 relative">
+                                        <div className="flex gap-4 items-start">
+                                            {/* QR Code */}
+                                            <div className="bg-white p-3 rounded-lg shrink-0">
+                                                <img
+                                                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=J55fdrJPDBRZGbMoTgEDO15j6lvx3oZF5Hn5FTHom4A4bz"
+                                                    alt="Deposit Address QR Code"
+                                                    className="w-36 h-36"
+                                                />
+                                            </div>
+
+                                            {/* Deposit Address */}
+                                            <div className="flex-1 space-y-2">
+                                                <div className="text-xs text-zinc-400">Deposit Address</div>
+                                                <div className="space-y-1">
+                                                    <div className="text-xs text-white font-mono break-words leading-relaxed">
+                                                        J55fdrJPDBRZGbMoTgEDO1
+                                                    </div>
+                                                    <div className="text-xs text-white font-mono break-words leading-relaxed">
+                                                        5j6lvx3oZF5Hn5FTHom4A4
+                                                    </div>
+                                                    <div className="text-xs text-white font-mono break-words leading-relaxed">
+                                                        bz
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 flex items-center justify-between">
-                                        <div className="text-xs text-zinc-400 font-mono truncate mr-2">
-                                            AxgCBJVERTDCc2o7NPSWnh5q28zf5VVKxMGGhebrFJ6n
-                                        </div>
-                                        <button className="text-zinc-500 hover:text-white transition-colors">
-                                            <Copy size={14} />
+                                        {/* Copy Icon - Bottom Right Corner */}
+                                        <button className="absolute bottom-3 right-3 text-zinc-400 hover:text-white transition-colors">
+                                            <Copy size={16} />
                                         </button>
                                     </div>
 
-                                    <div className="text-[10px] text-zinc-500 text-center">
-                                        Don't have any Solana? <span className="text-blue-400 cursor-pointer hover:underline">Buy through Onramper.</span>
+                                    <div className="text-xs text-zinc-500">
+                                        Don't have any Solana? <span className="text-blue-500 cursor-pointer hover:underline">Buy through Onramper.</span>
                                     </div>
 
-                                    <button className="w-full bg-blue-800 hover:bg-blue-700 text-white font-bold py-2.5 rounded-3xl text-sm transition-colors">
+                                    <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-lg text-sm transition-colors">
                                         Copy Address
                                     </button>
                                 </div>

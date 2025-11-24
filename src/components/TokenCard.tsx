@@ -1,7 +1,7 @@
 import React, { memo, useState, useEffect } from 'react';
 import { TokenData } from '@/types';
 import { formatCurrency, formatTimeAgo, cn } from '@/utils/utils';
-import { Shield, Globe, Search, Users, Rocket, Copy, Zap, Leaf, Lock, EyeOff, FlagOff, TouchpadOff, ShieldCheck, ChevronRight, DollarSign } from 'lucide-react';
+import { Shield, Globe, Search, Users, Rocket, Copy, Zap, Leaf, Lock, EyeOff, FlagOff, TouchpadOff, ShieldCheck, ChevronRight, DollarSign, Heart, Star, Link2, Edit3, TrendingUp, TrendingDown, Flame, ChevronUp, ChevronDown as ChevronDownIcon } from 'lucide-react';
 import Image from 'next/image';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
@@ -94,240 +94,225 @@ export const TokenCard: React.FC<TokenCardProps> = memo(({ token, conversionActi
         <div
             onClick={handleCardClick}
             className={cn(
-                "group relative flex gap-2 px-3 py-3 bg-transparent hover:bg-zinc-800/60 transition-colors duration-200 w-full overflow-hidden cursor-pointer",
-                isLarge ? "h-[130px]" : "h-[100px]",
+                "group relative flex gap-3 px-3 py-2.5 bg-zinc-950/40 hover:bg-zinc-900/50 border border-zinc-800/50 hover:border-zinc-700/50 transition-all duration-200 w-full overflow-hidden cursor-pointer rounded-lg",
                 conversionActive && "bg-zinc-900/20"
             )}
         >
 
-            <div className="absolute left-2 top-4 flex flex-col items-center gap-1 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-200 z-20">
-                <button className="h-4 w-4 flex items-center p-[2px] justify-center rounded-sm bg-zinc-900 border border-zinc-800 text-zinc-400 hover:bg-zinc-800/80 transition">
-                    <EyeOff size={12} />
-                </button>
-
-                <button className="h-4 w-4 flex items-center p-[2px] justify-center rounded-sm bg-zinc-900 border border-zinc-800 text-zinc-400 hover:bg-zinc-800/80 transition">
-                    <TouchpadOff size={12} />
-                </button>
-
-                <button className="h-4 w-4 flex items-center p-[2px] justify-center rounded-sm bg-zinc-900 border border-zinc-800 text-zinc-400 hover:bg-zinc-800/80 transition">
-                    <FlagOff size={12} />
-                </button>
-            </div>
-
+            {/* Token Image with Status Dot and Colored Border */}
             <div className="relative shrink-0">
-
+                {/* Outer colored border/glow */}
                 <div className={cn(
-                    "rounded-sm p-px inline-block",
-                    palette.bg
+                    "rounded-lg p-[2px]",
+                    isNew ? "bg-gradient-to-br from-emerald-500/60 to-emerald-600/40" :
+                    isMigrated ? "bg-gradient-to-br from-blue-500/60 to-blue-600/40" :
+                    "bg-gradient-to-br from-rose-500/60 to-rose-600/40"
                 )}>
                     <div className={cn(
-                        "p-px rounded-[2px] overflow-hidden bg-zinc-900 border border-zinc-800 shadow-sm",
-                        isLarge ? "h-[80px] w-[80px]" : "h-[60px] w-[60px]"
+                        "rounded-lg overflow-hidden bg-zinc-900 border border-zinc-800",
+                        isLarge ? "h-[72px] w-[72px]" : "h-[60px] w-[60px]"
                     )}>
                         {!imgError ? (
                             <ImageHoverPreview
                                 src={token.imageUrl}
                                 alt={token.name || token.symbol}
                                 className="h-full w-full object-cover"
-                                width={isLarge ? 80 : 60}
-                                height={isLarge ? 80 : 60}
+                                width={isLarge ? 72 : 60}
+                                height={isLarge ? 72 : 60}
                                 onError={() => setImgError(true)}
                             />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center bg-zinc-800/50">
-                                <Icon size={isLarge ? 32 : 24} className="text-zinc-500" />
+                                <Icon size={isLarge ? 28 : 22} className="text-zinc-500" />
                             </div>
                         )}
                     </div>
                 </div>
 
-                <div className="absolute bottom-2 -right-0.5 pointer-events-none">
-                    <div
-                        className={cn(
-                            "h-3.5 w-3.5 rounded-full flex items-center justify-center bg-black border-[1px]",
-                            palette.border
-                        )}
-                    >
-                        <Icon size={8} className="text-white" />
+                {/* Status Indicator Dot */}
+                <div className={cn(
+                    "absolute bottom-1 left-1 rounded-full border-2 border-zinc-950",
+                    isNew ? "bg-emerald-500" : isMigrated ? "bg-blue-500" : "bg-rose-500",
+                    isLarge ? "w-2.5 h-2.5" : "w-2 h-2"
+                )} />
+            </div>
+
+
+
+            {/* Main Content Area */}
+            <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                {/* Header: Token Name */}
+                <div className="flex items-center gap-1.5 min-w-0">
+                    <h3 className={cn(
+                        "font-extrabold text-white truncate leading-none",
+                        isLarge ? "text-[16px]" : "text-[15px]"
+                    )}>{token.symbol}</h3>
+                    <span className={cn(
+                        "text-zinc-500 truncate leading-none font-normal",
+                        isLarge ? "text-[15px]" : "text-[14px]"
+                    )}>{token.name}</span>
+                    <Copy size={13} className="text-zinc-600 hover:text-zinc-400 cursor-pointer shrink-0 ml-auto" />
+                </div>
+
+                {/* Time + Icons Row */}
+                <div className="flex items-center gap-1 min-w-0">
+                    <span className={cn(
+                        "font-bold leading-none shrink-0",
+                        isNew ? "text-emerald-500" : "text-cyan-500",
+                        isLarge ? "text-[13px]" : "text-[12px]"
+                    )}>
+                        {timeAgo}
+                    </span>
+                    <div className="flex items-center gap-0.5 shrink-0">
+                        <Users size={isLarge ? 13 : 12} className="text-zinc-500 hover:text-zinc-300 cursor-pointer" />
+                        <Globe size={isLarge ? 13 : 12} className="text-zinc-500 hover:text-blue-400 cursor-pointer" />
+                        <Shield size={isLarge ? 13 : 12} className="text-zinc-500 hover:text-amber-400 cursor-pointer" />
+                        <Search size={isLarge ? 13 : 12} className="text-zinc-500 hover:text-zinc-300 cursor-pointer" />
+                        <Users size={isLarge ? 13 : 12} className="text-zinc-500 hover:text-zinc-300 cursor-pointer" />
                     </div>
                 </div>
 
+                {/* Stats Row: Numbers + Icons */}
+                <div className="flex items-center gap-1 min-w-0">
+                    <div className="flex items-center gap-px">
+                        <Users size={isLarge ? 12 : 11} className="text-zinc-500" />
+                        <span className={cn(
+                            "text-zinc-300 font-semibold tabular-nums",
+                            isLarge ? "text-[11px]" : "text-[10px]"
+                        )}>{token.holders}</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <ChevronUp size={isLarge ? 12 : 11} className="text-emerald-500" />
+                        <span className={cn(
+                            "text-zinc-300 font-semibold tabular-nums",
+                            isLarge ? "text-[11px]" : "text-[10px]"
+                        )}>1</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <Heart size={isLarge ? 12 : 11} className="text-zinc-500" />
+                        <span className={cn(
+                            "text-zinc-300 font-semibold tabular-nums",
+                            isLarge ? "text-[11px]" : "text-[10px]"
+                        )}>1</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <Flame size={isLarge ? 12 : 11} className="text-amber-500/80" />
+                        <span className={cn(
+                            "text-zinc-300 font-semibold tabular-nums",
+                            isLarge ? "text-[11px]" : "text-[10px]"
+                        )}>0/1</span>
+                    </div>
+                </div>
 
+                {/* Percentage Metrics Row */}
+                <div className="flex items-center gap-1 flex-wrap min-w-0">
+                    <div className="flex items-center gap-px">
+                        <TrendingDown size={10} className="text-rose-500" />
+                        <span className="text-[10px] font-bold text-rose-500">21%</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                        <span className="text-[10px] font-bold text-cyan-400">0%</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span className="text-[10px] font-bold text-emerald-500">0%</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <Lock size={9} className="text-rose-500" />
+                        <span className="text-[10px] font-bold text-rose-500">42%</span>
+                    </div>
+                    <div className="flex items-center gap-px">
+                        <TrendingUp size={10} className="text-emerald-500" />
+                        <span className="text-[10px] font-bold text-emerald-500">0%</span>
+                    </div>
+                </div>
 
-
-
+                {/* Bottom Metadata */}
                 <div className={cn(
-                    "text-zinc-500 font-mono text-center truncate",
-                    isLarge ? "text-[11px] w-[80px]" : "text-[10px] w-[60px]"
+                    "text-zinc-600 font-mono truncate leading-none mt-auto",
+                    isLarge ? "text-[10px]" : "text-[9px]"
                 )}>
                     {token.id?.slice(0, 4)}...{token.id?.slice(-4)}
                 </div>
             </div>
 
-
-
-            <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
-                <div className="flex items-center gap-1.5 min-w-0">
-                    <h3 className={cn(
-                        "font-semibold text-zinc-100 truncate leading-none",
-                        isLarge ? "text-[17px]" : "text-[15px]"
-                    )}>{token.symbol}</h3>
-                    <span className={cn(
-                        "text-zinc-500 truncate leading-none",
-                        isLarge ? "text-[15px]" : "text-[13px]"
-                    )}>{token.name}</span>
-                    <Copy size={isLarge ? 14 : 12} className="text-zinc-600 hover:text-zinc-400 cursor-pointer shrink-0" />
-                </div>
-
-                <div className="flex items-center gap-2 text-zinc-500 min-w-0">
-                    <span className={cn(
-                        "font-bold leading-none shrink-0",
-                        isLarge ? "text-[13px]" : "text-[11px]",
-                        isNew ? "text-emerald-500" : "text-blue-400"
-                    )}>
-                        {timeAgo}
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0">
-                        {token.isSafe ? <Shield size={isLarge ? 14 : 12} className="text-emerald-500" /> : <Lock size={isLarge ? 14 : 12} />}
-                        <Globe size={isLarge ? 14 : 12} className="hover:text-blue-400 cursor-pointer" />
-                        <Search size={isLarge ? 14 : 12} className="hover:text-zinc-300 cursor-pointer" />
-                    </div>
-                    <div
-                        className={cn(
-                            "flex items-center gap-0.5 font-mono text-zinc-400 shrink-0 transition-all duration-300",
-                            isLarge ? "text-[13px]" : "text-[11px]"
-                        )}
-                        style={{ transform: `scale(${holderScale})`, transformOrigin: 'left center' }}
-                    >
-                        <Users size={isLarge ? 14 : 12} />
-                        <span>{token.holders}</span>
-                    </div>
-                    <div className={cn(
-                        "flex items-center gap-0.5 font-mono text-amber-500/80 shrink-0",
-                        isLarge ? "text-[13px]" : "text-[11px]"
-                    )}>
-                        <span className={isLarge ? "text-[12px]" : "text-[10px]"}>👑</span>
-                        <span>{(token.top10Holders || 1).toFixed(0)}%</span>
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-1 flex-wrap h-4 overflow-hidden">
-                    {token.badges.slice(0, 4).map((badge, i) => (
-                        <div key={i} className="flex items-center gap-1">
-                            {badge.icon === 'shield' && <Shield size={10} className="text-emerald-500" />}
-                            <StatBadge text={badge.label} variant={badge.type} />
-                        </div>
-                    ))}
-                </div>
-            </div>
-
+            {/* Right Column: MC, Volume, Metrics, Actions */}
             <div className={cn(
-                "flex flex-col items-end justify-between shrink-0 ml-1 py-0.5 z-10",
-                isLarge ? "w-[120px]" : "w-[105px]"
+                "flex flex-col items-end justify-between shrink-0 ml-auto py-0.5",
+                isLarge ? "w-[115px]" : "w-[100px]"
             )}>
-                <div className="text-right w-full">
+                {/* Market Cap & Volume */}
+                <div className="text-right space-y-0.5">
                     <div className="flex items-baseline justify-end gap-1">
                         <span className={cn(
-                            "text-zinc-600 uppercase font-bold",
-                            isLarge ? "text-[11px]" : "text-[10px]"
-                        )}>V</span>
-                        <span className={cn(
-                            "font-medium text-zinc-300 tabular-nums",
-                            isLarge ? "text-[14px]" : "text-[12px]"
-                        )}>
-                            {formatCurrency(token.volume)}
-                        </span>
-                        <span className={cn(
-                            "text-zinc-600 uppercase font-bold ml-1",
-                            isLarge ? "text-[11px]" : "text-[10px]"
+                            "text-zinc-500 uppercase font-semibold",
+                            isLarge ? "text-[10px]" : "text-[9px]"
                         )}>MC</span>
                         <span className={cn(
-                            "font-bold tabular-nums",
-                            isLarge ? "text-[14px]" : "text-[12px]",
-                            isMigrated ? "text-blue-400" : "text-emerald-400"
+                            "font-bold tabular-nums text-blue-500",
+                            isLarge ? "text-[15px]" : "text-[14px]"
                         )}>
                             {formatCurrency(token.marketCap)}
                         </span>
                     </div>
+                    <div className="flex items-baseline justify-end gap-1">
+                        <span className={cn(
+                            "text-zinc-500 uppercase font-semibold",
+                            isLarge ? "text-[10px]" : "text-[9px]"
+                        )}>V</span>
+                        <span className={cn(
+                            "font-semibold text-zinc-400 tabular-nums",
+                            isLarge ? "text-[13px]" : "text-[12px]"
+                        )}>
+                            {formatCurrency(token.volume)}
+                        </span>
+                    </div>
                 </div>
 
-                <div className="w-full flex flex-col items-end gap-0.5">
-                    <div className="flex items-center gap-1 justify-end w-full">
-                        <span className={cn(
-                            "text-zinc-500 font-mono",
-                            isLarge ? "text-[11px]" : "text-[10px]"
-                        )}>F</span>
-                        <span className="text-zinc-500 font-mono flex items-center">
+                {/* Additional Metrics with Line */}
+                <div className="flex items-center justify-end gap-0.5 w-full">
+                    <div className={cn(
+                        "flex items-center justify-end gap-px",
+                        isLarge ? "text-[10px]" : "text-[9px]"
+                    )}>
+                        <span className="text-blue-500 font-mono flex items-center">
                             {!solanaError ? (
                                 <Image
                                     src='/solana-logo.svg'
                                     alt="SOL"
-                                    className={cn("object-contain", isLarge ? "w-4 h-4" : "w-3.5 h-3.5")}
-                                    width={isLarge ? 16 : 14}
-                                    height={isLarge ? 16 : 14}
+                                    className={cn("object-contain", isLarge ? "w-2.5 h-2.5" : "w-2 h-2")}
+                                    width={isLarge ? 10 : 8}
+                                    height={isLarge ? 10 : 8}
                                     onError={() => setSolanaError(true)}
                                 />
                             ) : (
-                                <DollarSign size={isLarge ? 14 : 12} className="text-pink-400" fill="currentColor" />
+                                <DollarSign size={isLarge ? 10 : 8} className="text-blue-500" fill="currentColor" />
                             )}
                         </span>
-                        <span className={cn(
-                            "text-zinc-300 font-mono",
-                            isLarge ? "text-[13px]" : "text-[11px]"
-                        )}>0.0{Math.floor(Math.random() * 9)}</span>
-                        <span className={cn(
-                            "text-zinc-500 font-mono ml-1",
-                            isLarge ? "text-[11px]" : "text-[10px]"
-                        )}>TX</span>
-                        <span className={cn(
-                            "text-zinc-300 font-mono",
-                            isLarge ? "text-[13px]" : "text-[11px]"
-                        )}>{token.txCount}</span>
-                        <div className="w-8 h-0.5 bg-rose-500/50 rounded-full ml-1 overflow-hidden shrink-0">
-                            <div className="h-full bg-emerald-500" style={{ width: `${Math.random() * 100}%` }}></div>
-                        </div>
+                        <span className="text-zinc-300 font-mono tabular-nums text-[9px]">0.08</span>
                     </div>
+                    <span className={cn(
+                        "text-zinc-500 font-semibold",
+                        isLarge ? "text-[8px]" : "text-[7px]"
+                    )}>TX</span>
+                    <span className="text-zinc-300 font-mono tabular-nums text-[9px]">{token.txCount}</span>
+                    <div className="w-3 h-[2px] bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 rounded-full" />
                 </div>
 
-                {conversionActive ? (
-                    <div className="flex items-center  mt-1">
-                        <div className="w-4 h-4 rounded-full border border-rose-500/50 flex items-center justify-center bg-rose-500/10">
-                            <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                        </div>
-
-                        <div className="relative flex items-center -space-x-0.5 w-8 justify-center">
-                            <div className="flex items-center text-emerald-900/40 -space-x-0.5">
-                                <ChevronRight size={8} strokeWidth={3} />
-                                <ChevronRight size={8} strokeWidth={3} />
-                                <ChevronRight size={8} strokeWidth={3} />
-                            </div>
-
-                            <div className="absolute inset-0 flex items-center justify-center -space-x-0.5 pointer-events-none">
-                                <span className="arrow-bright" style={{ animationDelay: '0s' }}>
-                                    <ChevronRight size={8} strokeWidth={3} className="text-emerald-400" />
-                                </span>
-                                <span className="arrow-bright" style={{ animationDelay: '0.13s' }}>
-                                    <ChevronRight size={8} strokeWidth={3} className="text-emerald-400" />
-                                </span>
-                                <span className="arrow-bright" style={{ animationDelay: '0.26s' }}>
-                                    <ChevronRight size={8} strokeWidth={3} className="text-emerald-400" />
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="w-4 h-4 rounded-full border border-amber-500/50 flex items-center justify-center bg-amber-500/10">
-                            <div className="w-2 h-2 rounded-full bg-amber-500" />
-                        </div>
-                    </div>
-                ) : (
-                    <button className={cn(
-                        "flex items-center gap-1 bg-blue-600 hover:bg-blue-500 text-black font-bold rounded-2xl transition-colors shadow-[0_0_10px_rgba(37,99,235,0.2)]",
-                        isLarge ? "text-[13px] py-1.5 px-3" : "text-[11px] py-1 px-2"
-                    )}>
-                        <Zap size={isLarge ? 14 : 12} fill="currentColor" />
-                        <span>0 SOL</span>
+                {/* Action Icons Row */}
+                <div className="flex items-center gap-0.5 justify-end">
+                    <button className="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/50 flex items-center justify-center hover:bg-rose-500/30 transition-colors">
+                        <div className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                     </button>
-                )}
+                    <button className="flex items-center text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <ChevronRight size={9} strokeWidth={2.5} />
+                        <ChevronRight size={9} strokeWidth={2.5} className="-ml-1.5" />
+                    </button>
+                    <button className="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center hover:bg-amber-500/30 transition-colors">
+                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    </button>
+                </div>
             </div>
 
             {conversionActive && (

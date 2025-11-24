@@ -1,4 +1,6 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import {
     Settings,
     Wallet,
@@ -21,8 +23,11 @@ import {
     ListFilter
 } from 'lucide-react';
 import Image from 'next/image';
+import { WalletManagementModal } from './WalletManagementModal';
 
 export const Footer: React.FC = () => {
+    const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
+
     return (
         <div className="h-7 w-full bg-[#050505] border-t border-zinc-800 flex items-center justify-between px-2 text-[10px] text-zinc-400 font-medium select-none overflow-x-auto no-scrollbar">
             {/* Left Section */}
@@ -34,7 +39,10 @@ export const Footer: React.FC = () => {
                 </button>
 
                 {/* Wallet Selector */}
-                <button className="flex items-center gap-1.5 px-1.5 py-0.5 bg-[#0c0c0e] border border-zinc-800 rounded-full hover:border-zinc-700 transition-colors ml-0.5">
+                <button
+                    onClick={() => setIsWalletModalOpen(true)}
+                    className="flex items-center gap-1.5 px-1.5 py-0.5 bg-[#0c0c0e] border border-zinc-800 rounded-full hover:border-zinc-700 transition-colors ml-0.5"
+                >
                     <div className="flex items-center gap-1">
                         <Wallet size={10} className="text-zinc-400" />
                         <span className="text-zinc-200 font-semibold">1</span>
@@ -148,6 +156,12 @@ export const Footer: React.FC = () => {
                     </button>
                 </div>
             </div>
+
+            {/* Wallet Management Modal */}
+            <WalletManagementModal
+                isOpen={isWalletModalOpen}
+                onClose={() => setIsWalletModalOpen(false)}
+            />
         </div>
     );
 };
